@@ -548,6 +548,30 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
   .story .quote{padding:var(--s-6) var(--s-4)}
   .story .quote p{font-size:var(--size-lead);line-height:var(--lh-lead)}
 }
+/* brand chart */
+.story .chart{background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-lg);padding:var(--s-5)}
+.story .chart-t{font-size:var(--size-small);font-weight:var(--w-semibold);color:var(--text-primary);margin:0 0 var(--s-2)}
+.story .legend{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin:0 0 var(--s-5);padding:0;list-style:none;font-size:var(--size-caption);color:var(--text-secondary)}
+.story .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.story .s1{background:var(--nlh-gold)}
+.story .s2{background:var(--brand-nlh-cta)}
+.story .s3{background:color-mix(in srgb,var(--text-primary) 72%,var(--bg-raised))}
+.story .bars{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3);align-items:end;height:260px;margin:0;padding:0 0 0;list-style:none;border-bottom:1px solid var(--line-strong)}
+.story .bars li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.story .stack{display:flex;flex-direction:column;width:min(56px,70%);height:calc(var(--t) / 40 * 100%);border-radius:var(--r-md) var(--r-md) 0 0;overflow:hidden}
+.story .seg{display:block;height:calc(var(--v) / var(--t) * 100%)}
+.story .seg + .seg{border-top:2px solid var(--bg-raised)}
+.story .tot{font-family:var(--font-display);font-size:var(--size-lead);color:var(--text-primary);margin-bottom:var(--s-1)}
+.story .wk{position:absolute;top:calc(100% + 8px);font-size:var(--size-caption);color:var(--text-tertiary);white-space:nowrap}
+.story .chart{padding-bottom:calc(var(--s-5) + 28px)}
+.story .zoom{display:block;cursor:zoom-in}
+.story .tap{display:none}
+@media (max-width:760px){
+  .story .bars{height:200px;gap:var(--s-1)}
+  .story .wk{font-size:var(--size-caption);white-space:normal;text-align:center;line-height:1.2}
+  .story .chart{padding:var(--s-4) var(--s-3) calc(var(--s-4) + 40px)}
+  .story .tap{display:inline}
+}
 /* layout review fixes */
 .story .btn-gold{color:var(--action-on)}
 .story .quote{background:var(--brand-nlh-black);border:1px solid var(--line-strong);padding:var(--s-8) var(--s-7) var(--s-7);margin:var(--s-7) 0}
@@ -646,7 +670,7 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
         <p>The system has been in daily production use since 29 October 2026, when the first customer ordered through the website. Linh uses it for sales, customer care and marketing; the baker reads the daily orders from it.</p>
         <div class="shots">
           <figure class="phone"><img src="/img/banh-cakery-web-dat-banh.webp" alt="Bánh Cakery's snack ordering page on a phone" width="646" height="1398" loading="lazy" /><figcaption>The ordering website (shop logo hidden).</figcaption></figure>
-          <figure><img src="/img/banh-cakery-telegram-bao-cao.webp" alt="Weekly Telegram report of website visitors at each ordering step" width="958" height="470" loading="lazy" /><figcaption>A weekly Telegram report shows where website customers drop off (customer details hidden).</figcaption></figure>
+          <figure><a class="zoom" href="/img/banh-cakery-telegram-bao-cao.webp" target="_blank" rel="noopener" aria-label="Open the Telegram report full size"><img src="/img/banh-cakery-telegram-bao-cao.webp" alt="Weekly Telegram report of website visitors at each ordering step" width="958" height="470" loading="lazy" /></a><figcaption>A weekly Telegram report shows where website customers drop off (customer details hidden). <span class="tap">Tap to enlarge.</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -673,7 +697,7 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
             <tr><th scope="row">Orders in the order book</th><td class="before">No order book</td><td class="after">72 orders in the 5 weeks to 13 December, 37 of them in the last week</td></tr>
           </tbody>
         </table></div>
-        <figure class="wide"><img src="/img/banh-cakery-don-theo-tuan.webp" alt="Bar chart of orders per week by channel from 9 November to 13 December 2026" width="986" height="676" loading="lazy" /><figcaption>Orders per week by channel, 9 November to 13 December 2026: website snacks, website cake form and Messenger cake link. The shop paused cakes from 3 December.</figcaption></figure>
+        <figure class="wide"><div class="chart" role="img" aria-label="Orders per week by channel. 9–15 Nov: 5 website snacks, 4 website cake form, 0 messenger cake link; 16–22 Nov: 6 website snacks, 7 website cake form, 0 messenger cake link; 23–29 Nov: 7 website snacks, 3 website cake form, 0 messenger cake link; 30 Nov–6 Dec: 3 website snacks, 0 website cake form, 0 messenger cake link; 7–13 Dec: 15 website snacks, 6 website cake form, 16 messenger cake link."><p class="chart-t">Orders per week by channel</p><ul class="legend"><li><i class="s1"></i>Website snacks</li><li><i class="s2"></i>Website cake form</li><li><i class="s3"></i>Messenger cake link</li></ul><ol class="bars"><li><span class="tot">9</span><span class="stack" style="--t:9"><span class="seg s2" style="--v:4"></span><span class="seg s1" style="--v:5"></span></span><span class="wk">9–15 Nov</span></li><li><span class="tot">13</span><span class="stack" style="--t:13"><span class="seg s2" style="--v:7"></span><span class="seg s1" style="--v:6"></span></span><span class="wk">16–22 Nov</span></li><li><span class="tot">10</span><span class="stack" style="--t:10"><span class="seg s2" style="--v:3"></span><span class="seg s1" style="--v:7"></span></span><span class="wk">23–29 Nov</span></li><li><span class="tot">3</span><span class="stack" style="--t:3"><span class="seg s1" style="--v:3"></span></span><span class="wk">30 Nov–6 Dec</span></li><li><span class="tot">37</span><span class="stack" style="--t:37"><span class="seg s3" style="--v:16"></span><span class="seg s2" style="--v:6"></span><span class="seg s1" style="--v:15"></span></span><span class="wk">7–13 Dec</span></li></ol></div><figcaption>Orders per week by channel, 9 November to 13 December 2026: website snacks, website cake form and Messenger cake link. The shop paused cakes from 3 December.</figcaption></figure>
       </div>
     </section>
 
@@ -757,7 +781,8 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
             <tr><th scope="row">Đơn trong sổ đơn</th><td class="before">Chưa có sổ đơn</td><td class="after">72 đơn trong 5 tuần đến 13/12, riêng tuần cuối 37 đơn</td></tr>
           </tbody>
         </table></div>
-        <p class="meta">Ảnh hệ thống và biểu đồ số đơn theo tuần ở phần tiếng Anh phía trên.</p>
+        <figure class="wide"><div class="chart" role="img" aria-label="Số đơn theo tuần, theo kênh. 9–15/11: 5 ăn vặt web, 4 bánh kem form web, 0 bánh kem link messenger; 16–22/11: 6 ăn vặt web, 7 bánh kem form web, 0 bánh kem link messenger; 23–29/11: 7 ăn vặt web, 3 bánh kem form web, 0 bánh kem link messenger; 30/11–6/12: 3 ăn vặt web, 0 bánh kem form web, 0 bánh kem link messenger; 7–13/12: 15 ăn vặt web, 6 bánh kem form web, 16 bánh kem link messenger."><p class="chart-t">Số đơn theo tuần, theo kênh</p><ul class="legend"><li><i class="s1"></i>Ăn vặt web</li><li><i class="s2"></i>Bánh kem form web</li><li><i class="s3"></i>Bánh kem link Messenger</li></ul><ol class="bars"><li><span class="tot">9</span><span class="stack" style="--t:9"><span class="seg s2" style="--v:4"></span><span class="seg s1" style="--v:5"></span></span><span class="wk">9–15/11</span></li><li><span class="tot">13</span><span class="stack" style="--t:13"><span class="seg s2" style="--v:7"></span><span class="seg s1" style="--v:6"></span></span><span class="wk">16–22/11</span></li><li><span class="tot">10</span><span class="stack" style="--t:10"><span class="seg s2" style="--v:3"></span><span class="seg s1" style="--v:7"></span></span><span class="wk">23–29/11</span></li><li><span class="tot">3</span><span class="stack" style="--t:3"><span class="seg s1" style="--v:3"></span></span><span class="wk">30/11–6/12</span></li><li><span class="tot">37</span><span class="stack" style="--t:37"><span class="seg s3" style="--v:16"></span><span class="seg s2" style="--v:6"></span><span class="seg s1" style="--v:15"></span></span><span class="wk">7–13/12</span></li></ol></div><figcaption>Số đơn mỗi tuần theo kênh, 9/11 đến 13/12/2026: ăn vặt web, bánh kem form web và bánh kem link Messenger. Tiệm nghỉ bánh kem từ 3/12.</figcaption></figure>
+        <p class="meta">Ảnh hệ thống ở phần tiếng Anh phía trên.</p>
       </div>
     </section>
 
