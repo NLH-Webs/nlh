@@ -485,6 +485,24 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
 .story .quote p{font-family:var(--font-display);font-size:var(--size-title);line-height:var(--lh-title);color:var(--text-primary);margin:0 0 var(--s-4);max-width:none}
 .story .quote cite{font-style:normal;font-size:var(--size-small);color:var(--text-tertiary)}
 .story .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+.story .ic{width:28px;height:28px;fill:none;stroke:var(--nlh-gold-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.story .kpi .ic{display:block;width:36px;height:36px;margin-bottom:var(--s-3)}
+.story .tiles li{display:flex;flex-direction:column;gap:var(--s-2)}
+.story .tiles li::before{margin-bottom:0}
+.story .chores{margin:var(--s-4) 0 0;padding:var(--s-4);border:1px dashed var(--line-strong);border-radius:var(--r-lg)}
+.story .chores-lab{display:block;font-size:var(--size-caption);letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:var(--s-3)}
+.story .chores ul{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}
+.story .chores li{display:flex;align-items:center;gap:var(--s-2);background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-pill);padding:8px 14px 8px 10px;font-size:var(--size-small);color:var(--text-primary)}
+.story .chores li .ic{width:20px;height:20px}
+.story .compare{margin:var(--s-3) 0 var(--s-5);padding:var(--s-5);background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-lg)}
+.story .compare-t{font-size:var(--size-small);color:var(--text-secondary);margin:0 0 var(--s-3)}
+.story .bar-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:var(--s-3);margin-top:var(--s-2)}
+.story .bar-lab{font-size:var(--size-caption);color:var(--text-tertiary)}
+.story .bar{display:flex;align-items:center;justify-content:flex-end;width:var(--w);height:36px;border-radius:var(--r-md);padding:0 var(--s-3)}
+.story .bar b{font-family:var(--font-display);font-size:var(--size-lead);font-weight:var(--w-semibold)}
+.story .bar-before{background:var(--bg-sunken);border:1px solid var(--line-strong);color:var(--text-secondary)}
+.story .bar-after{background:var(--nlh-gold-text);color:var(--bg-base)}
+@media (prefers-reduced-motion:no-preference){.story .bar{animation:grow .9s ease-out both}@keyframes grow{from{width:0}}}
 @media (max-width:760px){
   .story{padding:64px 0 56px}
   .story .kpis{grid-template-columns:1fr}
@@ -498,6 +516,22 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 .5M12 11V7M12 4.5v.01"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 7h14v10H5z"/><path d="M8 11h8M8 14h5"/></symbol>
+<symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-1-7.8A5 5 0 0 1 15.5 5 4 4 0 0 1 17 13v1z"/><path d="M7 14h10v6H7z"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/#top" aria-label="NhiLe Holding">
@@ -525,9 +559,9 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <li><b>Built on:</b> Claude Max (Claude app and Claude Code)</li>
     </ul>
     <div class="kpis">
-      <div class="kpi"><span class="num">6.0–9.9 h</span><span class="lbl">Owner time saved per week</span></div>
-      <div class="kpi"><span class="num">140 → 63</span><span class="lbl">Customers the owner answers herself, per week</span></div>
-      <div class="kpi"><span class="num">72</span><span class="lbl">Orders in the order book in the 5 weeks to 13 December, 37 of them in the last week</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="num">6.0–9.9 h</span><span class="lbl">Owner time saved per week</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="num">140 → 63</span><span class="lbl">Customers the owner answers herself, per week</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span class="num">72</span><span class="lbl">Orders in the order book in the 5 weeks to 13 December, 37 of them in the last week</span></div>
     </div>
 
     <section class="sec">
@@ -535,6 +569,7 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <div>
         <h2>The challenge</h2>
         <p>Bánh Cakery is a small bakery run by its owner, Trà Mỹ Linh. She handled every order herself by chat: taking orders, sending quotes, briefing the kitchen and reminding customers to collect their cakes, which alone took about 20 minutes a day. The shop had no sales data, so she could not see how much she sold or where customers dropped off.</p>
+        <div class="chores" role="img" aria-label="Before: the owner did every task by hand over chat"><span class="chores-lab">Every day, all by hand, by chat</span><ul><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Taking orders</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span>Sending quotes</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-chef"/></svg><span>Briefing the kitchen</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Pickup reminders · ~20 min/day</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg><span>No sales data</span></li></ul></div>
       </div>
     </section>
 
@@ -545,13 +580,13 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
         <p>In October 2026 Linh joined NhiLe Holding's "Chiến Lược Làm Chủ cùng AI" programme. NhiLe gave her Claude training and an AI strategy for her business, a standard small-business workflow template with guidance on adapting it, and hands-on coaching from its IT team.</p>
         <p>Working with Claude, Linh built her own operations system from the template:</p>
         <ul class="tiles">
-          <li>An ordering website for snacks and celebration cakes</li>
-          <li>An automatic order book</li>
-          <li>Telegram alerts for new orders, plus a 6 a.m. kitchen briefing for the baker</li>
-          <li>Automatic pickup reminders by email</li>
-          <li>A customer birthday list</li>
-          <li>A reply bot for the shop's fanpage messages</li>
-          <li>A sales report every Monday at 8 a.m.</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg><span>An ordering website for snacks and celebration cakes</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>An automatic order book</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Telegram alerts for new orders, plus a 6 a.m. kitchen briefing for the baker</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Automatic pickup reminders by email</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-cake"/></svg><span>A customer birthday list</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><span>A reply bot for the shop's fanpage messages</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>A sales report every Monday at 8 a.m.</span></li>
         </ul>
         <p>The system has been in daily production use since 29 October 2026, when the first customer ordered through the website. Linh uses it for sales, customer care and marketing; the baker reads the daily orders from it.</p>
         <div class="shots">
@@ -566,6 +601,11 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <div>
         <h2>The results</h2>
         <p>Measured over 13 working days (19 November to 2 December 2026) from daily time logs, the order book and message counts:</p>
+        <div class="compare" role="img" aria-label="About 140 customers a week before, about 63 after">
+          <p class="compare-t">Customers the owner answers herself, per week</p>
+          <div class="bar-row"><span class="bar-lab">Before</span><span class="bar bar-before" style="--w:100%"><b>~140</b></span></div>
+          <div class="bar-row"><span class="bar-lab">After</span><span class="bar bar-after" style="--w:45%"><b>~63</b></span></div>
+        </div>
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
           <tbody>
@@ -605,9 +645,9 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <li><b>Nền tảng:</b> Claude Max (ứng dụng Claude và Claude Code)</li>
     </ul>
     <div class="kpis">
-      <div class="kpi"><span class="num">6,0–9,9 giờ</span><span class="lbl">Giờ chủ tiệm tiết kiệm mỗi tuần</span></div>
-      <div class="kpi"><span class="num">140 → 63</span><span class="lbl">Số khách chủ tiệm tự trả lời mỗi tuần</span></div>
-      <div class="kpi"><span class="num">72</span><span class="lbl">Đơn trong sổ đơn trong 5 tuần đến 13/12, riêng tuần cuối 37 đơn</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="num">6,0–9,9 giờ</span><span class="lbl">Giờ chủ tiệm tiết kiệm mỗi tuần</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="num">140 → 63</span><span class="lbl">Số khách chủ tiệm tự trả lời mỗi tuần</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span class="num">72</span><span class="lbl">Đơn trong sổ đơn trong 5 tuần đến 13/12, riêng tuần cuối 37 đơn</span></div>
     </div>
 
     <section class="sec">
@@ -615,6 +655,7 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <div>
         <h2>Bài toán</h2>
         <p>Bánh Cakery là tiệm bánh nhỏ do chị Trà Mỹ Linh làm chủ. Chị tự làm mọi việc qua tin nhắn: nhận đơn, báo giá, báo bếp và nhắc khách lấy bánh, riêng việc nhắc đã mất khoảng 20 phút mỗi ngày. Tiệm không có số liệu bán hàng nên chị không biết mình bán được bao nhiêu, mất khách ở bước nào.</p>
+        <div class="chores" role="img" aria-label="Trước đây: chủ tiệm tự làm mọi việc qua tin nhắn"><span class="chores-lab">Mỗi ngày, tự làm hết qua tin nhắn</span><ul><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Nhận đơn</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span>Báo giá</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-chef"/></svg><span>Báo bếp</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Nhắc khách lấy bánh · ~20 phút/ngày</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg><span>Không có số liệu bán hàng</span></li></ul></div>
       </div>
     </section>
 
@@ -625,13 +666,13 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
         <p>Tháng 10/2026, chị Linh học khoá "Chiến Lược Làm Chủ cùng AI" của NhiLe Holding. NhiLe đào tạo chị dùng Claude và xây chiến lược AI cho tiệm, đưa bộ quy trình mẫu chuẩn cho doanh nghiệp nhỏ kèm hướng dẫn tuỳ chỉnh, và cho team IT kèm cặp trong suốt khoá học.</p>
         <p>Từ bộ mẫu, chị Linh tự dựng cùng Claude hệ thống cho tiệm:</p>
         <ul class="tiles">
-          <li>Trang web đặt bánh ăn vặt và bánh kem</li>
-          <li>Sổ đơn tự ghi</li>
-          <li>Tin Telegram báo đơn mới, và báo bếp lúc 6 giờ sáng cho thợ bánh</li>
-          <li>Email tự nhắc khách lấy bánh</li>
-          <li>Sổ sinh nhật khách</li>
-          <li>Bot trả lời tin nhắn fanpage</li>
-          <li>Báo cáo bán hàng 8 giờ sáng thứ Hai hằng tuần</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg><span>Trang web đặt bánh ăn vặt và bánh kem</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Sổ đơn tự ghi</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Tin Telegram báo đơn mới, và báo bếp lúc 6 giờ sáng cho thợ bánh</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Email tự nhắc khách lấy bánh</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-cake"/></svg><span>Sổ sinh nhật khách</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><span>Bot trả lời tin nhắn fanpage</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Báo cáo bán hàng 8 giờ sáng thứ Hai hằng tuần</span></li>
         </ul>
         <p>Hệ thống chạy thật hằng ngày từ 29/10/2026, khi khách đầu tiên đặt bánh trên web. Chị Linh dùng cho bán hàng, chăm sóc khách và marketing; thợ bánh đọc đơn mỗi sáng.</p>
       </div>
@@ -642,6 +683,11 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <div>
         <h2>Kết quả</h2>
         <p>Đo trong 13 ngày làm việc (19/11 đến 02/12/2026) từ bảng ghi giờ hằng ngày, sổ đơn và số tin nhắn:</p>
+        <div class="compare" role="img" aria-label="Trước khoảng 140 khách mỗi tuần, sau khoảng 63">
+          <p class="compare-t">Số khách chủ tiệm tự trả lời mỗi tuần</p>
+          <div class="bar-row"><span class="bar-lab">Trước</span><span class="bar bar-before" style="--w:100%"><b>~140</b></span></div>
+          <div class="bar-row"><span class="bar-lab">Sau</span><span class="bar bar-after" style="--w:45%"><b>~63</b></span></div>
+        </div>
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Chỉ số</th><th scope="col">Trước</th><th scope="col">Sau</th></tr></thead>
           <tbody>
