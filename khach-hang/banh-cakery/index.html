@@ -435,29 +435,182 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
 .news .badge img{display:block;max-width:240px;height:auto}
 </style>
 <style>
-.story h2{font-family:var(--font-display);font-size:var(--size-lead);line-height:1.3;color:var(--text-primary);margin:40px 0 14px}
-.story ul{margin:0 0 20px;padding-left:22px;color:var(--text-secondary);line-height:1.75}
-.story li{margin:0 0 6px}
-.story .meta strong{color:var(--text-secondary)}
-.story .table-wrap{overflow-x:auto;margin:8px 0 28px}
-.story table{width:100%;border-collapse:collapse;font-size:var(--size-small);line-height:1.5}
-.story th,.story td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line-hairline)}
-.story thead th{color:var(--text-tertiary);font-weight:700;letter-spacing:.04em}
-.story tbody th{color:var(--text-primary);font-weight:600}
-.story td{color:var(--text-secondary)}
-.story td:last-child{color:var(--text-primary)}
+/* Customer story layout — every colour, size and space from nlh-tokens.css */
+.story{padding:96px 0 80px}
+.story .wrap{max-width:880px}
+.story article + .wrap hr{margin:72px 0}
+.story .lang-jump{display:inline-block;font-size:var(--size-small);color:var(--text-tertiary);text-decoration:underline;text-underline-offset:4px;margin-bottom:var(--s-5)}
+.story h1{font-family:var(--font-display);font-size:var(--size-title);line-height:var(--lh-title);margin:var(--s-3) 0 var(--s-4);max-width:22ch}
+.story .lead{font-size:var(--size-lead);line-height:var(--lh-lead);color:var(--text-secondary);max-width:var(--measure);margin:0 0 var(--s-5)}
+.story p{font-size:var(--size-body);line-height:1.75;color:var(--text-secondary);margin:0 0 var(--s-4);max-width:var(--measure)}
+.story a:not(.btn){color:var(--text-primary)}
+.story .kpi{text-align:left}
+.story .chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-7);padding:0;list-style:none}
+.story .chips li{font-size:var(--size-caption);color:var(--text-secondary);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:6px 14px}
+.story .chips b{color:var(--text-primary);font-weight:var(--w-semibold)}
+/* big numbers */
+.story .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-4);margin:0 0 var(--s-8)}
+.story .kpi{background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-lg);padding:var(--s-5)}
+.story .kpi .num{display:block;font-family:var(--font-display);font-size:var(--size-display);line-height:1.05;color:var(--nlh-gold-text);margin-bottom:var(--s-2);white-space:nowrap}
+.story .kpi .lbl{display:block;font-size:var(--size-small);line-height:var(--lh-small);color:var(--text-secondary)}
+/* sections */
+.story .sec{display:grid;grid-template-columns:140px 1fr;gap:var(--s-5);padding:var(--s-7) 0;border-top:1px solid var(--line-hairline)}
+.story .sec-label{font-size:var(--size-caption);letter-spacing:.2em;text-transform:uppercase;color:var(--text-tertiary);padding-top:6px}
+.story .sec-label span{display:block;font-family:var(--font-display);font-size:var(--size-title);letter-spacing:0;color:var(--nlh-gold-text);margin-bottom:var(--s-1)}
+.story h2{font-family:var(--font-display);font-size:var(--size-lead);line-height:var(--lh-lead);color:var(--text-primary);margin:0 0 var(--s-3)}
+/* system tiles */
+.story .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:var(--s-3);margin:var(--s-2) 0 var(--s-5);padding:0;list-style:none;counter-reset:tile}
+.story .tiles li{counter-increment:tile;background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-md);padding:var(--s-4);font-size:var(--size-small);line-height:var(--lh-small);color:var(--text-primary)}
+.story .tiles li::before{content:counter(tile,decimal-leading-zero);display:block;font-size:var(--size-caption);letter-spacing:.12em;color:var(--nlh-gold-text);margin-bottom:var(--s-2)}
+/* screenshots */
+.story .shots{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:var(--s-5);align-items:center;margin:var(--s-5) 0 0}
 .story figure{margin:0}
-.story figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line-hairline)}
-.story figcaption{font-size:var(--size-caption);color:var(--text-tertiary);line-height:1.5;margin-top:8px}
-.story .shots{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;align-items:start;margin:8px 0 28px}
-.story .wide{margin:0 0 28px}
-.story blockquote{margin:32px 0;padding:4px 0 4px 20px;border-left:2px solid var(--line-strong)}
-.story blockquote p{font-family:var(--font-display);font-size:var(--size-lead);line-height:1.5;color:var(--text-primary);margin:0 0 10px}
-.story cite{font-style:normal;font-size:var(--size-small);color:var(--text-tertiary)}
-@media (max-width:680px){.story .shots{grid-template-columns:1fr}}
+.story figure img{display:block;width:100%;height:auto;border-radius:var(--r-lg);border:1px solid var(--line-strong);box-shadow:var(--elev-float)}
+.story .phone img{border-radius:28px;border-width:6px;border-color:var(--nlh-graphite)}
+.story figcaption{font-size:var(--size-caption);line-height:var(--lh-caption);color:var(--text-tertiary);margin-top:var(--s-2)}
+/* results table as before → after */
+.story .table-wrap{overflow-x:auto;margin:var(--s-3) 0 var(--s-5);border:1px solid var(--line-hairline);border-radius:var(--r-lg)}
+.story table{width:100%;border-collapse:collapse;font-size:var(--size-small);line-height:var(--lh-small)}
+.story th,.story td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line-hairline)}
+.story tbody tr:last-child th,.story tbody tr:last-child td{border-bottom:0}
+.story thead th{font-size:var(--size-caption);letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary);font-weight:var(--w-semibold);background:var(--bg-sunken)}
+.story tbody th{color:var(--text-primary);font-weight:var(--w-semibold);width:32%}
+.story td.before{color:var(--text-tertiary)}
+.story td.after{color:var(--text-primary);font-weight:var(--w-semibold)}
+.story td.after::before{content:"→ ";color:var(--nlh-gold-text)}
+.story .wide{margin:var(--s-2) 0 0}
+/* quote */
+.story .quote{margin:var(--s-7) 0;padding:calc(var(--s-7) + 24px) var(--s-6) var(--s-6);background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-lg);position:relative}
+.story .quote::before{content:"\201C";position:absolute;top:-8px;left:var(--s-5);font-family:var(--font-display);font-size:96px;line-height:1;color:var(--nlh-gold-text)}
+.story .quote p{font-family:var(--font-display);font-size:var(--size-title);line-height:var(--lh-title);color:var(--text-primary);margin:0 0 var(--s-4);max-width:none}
+.story .quote cite{font-style:normal;font-size:var(--size-small);color:var(--text-tertiary)}
+.story .cta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);margin-top:var(--s-4)}
+.story .ic{width:28px;height:28px;fill:none;stroke:var(--nlh-gold-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.story .kpi .ic{display:block;width:36px;height:36px;margin-bottom:var(--s-3)}
+.story .tiles li{display:flex;flex-direction:column;gap:var(--s-2)}
+.story .tiles li::before{margin-bottom:0}
+.story .chores{margin:var(--s-4) 0 0;padding:var(--s-4);border:1px dashed var(--line-strong);border-radius:var(--r-lg)}
+.story .chores-lab{display:block;font-size:var(--size-caption);letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:var(--s-3)}
+.story .chores ul{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0;padding:0;list-style:none}
+.story .chores li{display:flex;align-items:center;gap:var(--s-2);background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-pill);padding:8px 14px 8px 10px;font-size:var(--size-small);color:var(--text-primary)}
+.story .chores li .ic{width:20px;height:20px}
+.story .compare{margin:var(--s-3) 0 var(--s-5);padding:var(--s-5);background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-lg)}
+.story .compare-t{font-size:var(--size-small);color:var(--text-secondary);margin:0 0 var(--s-3)}
+.story .bar-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:var(--s-3);margin-top:var(--s-2)}
+.story .bar-lab{font-size:var(--size-caption);color:var(--text-tertiary)}
+.story .bar{display:flex;align-items:center;justify-content:flex-end;width:var(--w);height:36px;border-radius:var(--r-md);padding:0 var(--s-3)}
+.story .bar b{font-family:var(--font-display);font-size:var(--size-lead);font-weight:var(--w-semibold)}
+.story .bar-before{background:var(--bg-sunken);border:1px solid var(--line-strong);color:var(--text-secondary)}
+.story .bar-after{background:var(--nlh-gold-text);color:var(--bg-base)}
+@media (prefers-reduced-motion:no-preference){.story .bar{animation:grow .9s ease-out both}@keyframes grow{from{width:0}}}
+/* reference style: pitch deck */
+.story{overflow-x:clip}
+.story .tiles{grid-template-columns:repeat(4,1fr)}
+.story article{position:relative}
+.story article::before{content:"";position:absolute;top:-40px;right:-120px;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 70% 40%, color-mix(in srgb,var(--nlh-gold) 38%,transparent), transparent 68%);
+  -webkit-mask:radial-gradient(circle,currentColor 1.2px,transparent 1.6px) 0 0/7px 7px;mask:radial-gradient(circle,currentColor 1.2px,transparent 1.6px) 0 0/7px 7px}
+.story .eyebrow{color:var(--nlh-gold-text);letter-spacing:.18em;text-transform:uppercase;font-size:var(--size-caption)}
+.story h1::after,.story h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--nlh-gold);margin-top:var(--s-3)}
+.story h2{margin-bottom:var(--s-4)}
+.story .kicker{font-size:var(--size-caption);letter-spacing:.16em;text-transform:uppercase;color:var(--nlh-gold-text);font-weight:var(--w-semibold);margin:var(--s-5) 0 var(--s-3)}
+.story .kpi .ic{box-sizing:content-box;width:26px;height:26px;padding:12px;border-radius:50%;background:var(--nlh-gold);stroke:var(--bg-raised);stroke-width:1.8}
+.story .tiles li{align-items:center;text-align:center;padding:var(--s-5) var(--s-4)}
+.story .tiles li .ic{box-sizing:content-box;width:28px;height:28px;padding:14px;border-radius:var(--r-md);background:var(--bg-sunken);border:1px solid var(--line-hairline)}
+.story .chores{border-style:solid;background:var(--bg-raised)}
+.story .chores ul{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3)}
+.story .chores li{flex-direction:column;text-align:center;background:none;border:0;padding:0;font-size:var(--size-caption);letter-spacing:.06em;text-transform:uppercase;font-weight:var(--w-semibold);line-height:1.4}
+.story .chores li .ic{box-sizing:content-box;width:26px;height:26px;padding:14px;border-radius:50%;border:1.5px solid var(--nlh-gold);margin-bottom:var(--s-1)}
+.story .road{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-2);margin:0 0 var(--s-5);padding:0;list-style:none}
+.story .road li{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4);border-radius:var(--r-md);font-size:var(--size-small);line-height:var(--lh-small);color:var(--text-secondary)}
+.story .road li:nth-child(1){background:color-mix(in srgb,var(--nlh-gold) 10%,var(--bg-raised))}
+.story .road li:nth-child(2){background:color-mix(in srgb,var(--nlh-gold) 18%,var(--bg-raised))}
+.story .road li:nth-child(3){background:color-mix(in srgb,var(--nlh-gold) 27%,var(--bg-raised))}
+.story .road li:nth-child(4){background:color-mix(in srgb,var(--nlh-gold) 38%,var(--bg-raised))}
+.story .road .q{font-family:var(--font-display);font-size:var(--size-body);font-weight:var(--w-semibold);color:var(--text-primary);padding-bottom:var(--s-2);margin-bottom:var(--s-1);border-bottom:1px solid color-mix(in srgb,var(--text-primary) 25%,transparent)}
+.story .road b{color:var(--text-primary)}
+.story .quote{background:var(--text-primary);border:0;border-radius:var(--r-lg)}
+.story .quote p{color:var(--bg-base)}
+.story .quote cite{color:color-mix(in srgb,var(--bg-base) 75%,transparent)}
+.story .quote::before{color:var(--nlh-gold)}
+@media (max-width:760px){
+  .story{padding:64px 0 56px}
+  .story .chores ul{grid-template-columns:repeat(2,1fr)}
+  .story .road{grid-template-columns:1fr 1fr}
+  .story .tiles{grid-template-columns:1fr 1fr}
+  .story article::before{right:-200px;width:320px;height:320px}
+
+  .story .kpis{grid-template-columns:1fr}
+  .story .sec{grid-template-columns:1fr;gap:var(--s-3)}
+  .story .sec-label span{display:inline;margin:0 8px 0 0;font-size:var(--size-lead)}
+  .story .shots{grid-template-columns:1fr}
+  .story .phone{max-width:300px}
+  .story .quote{padding:var(--s-6) var(--s-4)}
+  .story .quote p{font-size:var(--size-lead);line-height:var(--lh-lead)}
+}
+/* brand chart */
+.story .chart{background:var(--bg-raised);border:1px solid var(--line-hairline);border-radius:var(--r-lg);padding:var(--s-5)}
+.story .chart-t{font-size:var(--size-small);font-weight:var(--w-semibold);color:var(--text-primary);margin:0 0 var(--s-2)}
+.story .legend{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);margin:0 0 var(--s-5);padding:0;list-style:none;font-size:var(--size-caption);color:var(--text-secondary)}
+.story .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.story .s1{background:var(--nlh-gold)}
+.story .s2{background:var(--brand-nlh-cta)}
+.story .s3{background:color-mix(in srgb,var(--text-primary) 72%,var(--bg-raised))}
+.story .bars{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3);align-items:end;height:260px;margin:0;padding:0 0 0;list-style:none;border-bottom:1px solid var(--line-strong)}
+.story .bars li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.story .stack{display:flex;flex-direction:column;width:min(56px,70%);height:calc(var(--t) / 40 * 100%);border-radius:var(--r-md) var(--r-md) 0 0;overflow:hidden}
+.story .seg{display:block;height:calc(var(--v) / var(--t) * 100%)}
+.story .seg + .seg{border-top:2px solid var(--bg-raised)}
+.story .tot{font-family:var(--font-display);font-size:var(--size-lead);color:var(--text-primary);margin-bottom:var(--s-1)}
+.story .wk{position:absolute;top:calc(100% + 8px);font-size:var(--size-caption);color:var(--text-tertiary);white-space:nowrap}
+.story .chart{padding-bottom:calc(var(--s-5) + 28px)}
+.story .zoom{display:block;cursor:zoom-in}
+.story .tap{display:none}
+@media (max-width:760px){
+  .story .bars{height:200px;gap:var(--s-1)}
+  .story .wk{font-size:var(--size-caption);white-space:normal;text-align:center;line-height:1.2}
+  .story .chart{padding:var(--s-4) var(--s-3) calc(var(--s-4) + 40px)}
+  .story .tap{display:inline}
+}
+/* layout review fixes */
+.story .btn-gold{color:var(--action-on)}
+.story .quote{background:var(--brand-nlh-black);border:1px solid var(--line-strong);padding:var(--s-8) var(--s-7) var(--s-7);margin:var(--s-7) 0}
+.story .quote p{color:var(--brand-nlh-cream)}
+.story .quote cite{color:color-mix(in srgb,var(--brand-nlh-cream) 75%,transparent)}
+.story .quote::before{top:var(--s-4);font-size:64px}
+.story .tiles li{justify-content:flex-start}
+.story .tiles li:nth-child(7){grid-column:span 2}
+.story .chores ul{align-items:start}
+.story .chores li{text-transform:none;letter-spacing:0;font-weight:var(--w-regular);font-size:var(--size-small)}
+.story .kpis{margin-bottom:var(--s-7)}
+.story .wide{margin-bottom:0}
+.story article + .wrap hr{margin:var(--s-8) 0}
+@media (max-width:760px){
+  .story .quote{padding:var(--s-8) var(--s-5) var(--s-5)}
+  .story .tiles li:nth-child(7){grid-column:1/-1}
+  .story .table-wrap thead{display:none}
+  .story .table-wrap tr{display:grid;grid-template-columns:1fr 1fr}
+  .story .table-wrap tbody th{grid-column:1/-1;width:auto;border-bottom:0;padding-bottom:4px}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3-3"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1 4 .5M12 11V7M12 4.5v.01"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M9 17h6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 7h14v10H5z"/><path d="M8 11h8M8 14h5"/></symbol>
+<symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-1-7.8A5 5 0 0 1 15.5 5 4 4 0 0 1 17 13v1z"/><path d="M7 14h10v6H7z"/></symbol>
+<symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="/#top" aria-label="NhiLe Holding">
@@ -474,92 +627,175 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
   </div>
 </header>
 <main class="news story" id="top">
-  <article class="wrap" lang="en">
+  <article class="wrap" lang="en" id="en">
+    <a class="lang-jump" href="#vi">Đọc bản tiếng Việt ↓</a>
     <p class="eyebrow">Customer story · December 2026</p>
     <h1>How a small bakery saves up to 10 hours a week with Claude</h1>
-    <p class="meta"><strong>Customer:</strong> Bánh Cakery (<a href="https://banhcakery.com" target="_blank" rel="noopener">banhcakery.com</a>), a registered household business in Cà Mau, Vietnam · <strong>Industry:</strong> Food and beverage retail · <strong>Partner:</strong> NhiLe Holding · <strong>Built on:</strong> Claude Max (Claude app and Claude Code)</p>
-
-    <h2>The challenge</h2>
-    <p>Bánh Cakery is a small bakery run by its owner, Trà Mỹ Linh. She handled every order herself by chat: taking orders, sending quotes, briefing the kitchen and reminding customers to collect their cakes, which alone took about 20 minutes a day. The shop had no sales data, so she could not see how much she sold or where customers dropped off.</p>
-
-    <h2>The solution</h2>
-    <p>In October 2026 Linh joined NhiLe Holding's "Chiến Lược Làm Chủ cùng AI" programme. NhiLe gave her Claude training and an AI strategy for her business, a standard small-business workflow template with guidance on adapting it, and hands-on coaching from its IT team.</p>
-    <p>Working with Claude, Linh built her own operations system from the template:</p>
-    <ul>
-      <li>An ordering website for snacks and celebration cakes</li>
-      <li>An automatic order book</li>
-      <li>Telegram alerts for new orders, plus a 6 a.m. kitchen briefing for the baker</li>
-      <li>Automatic pickup reminders by email</li>
-      <li>A customer birthday list</li>
-      <li>A reply bot for the shop's fanpage messages</li>
-      <li>A sales report every Monday at 8 a.m.</li>
+    <ul class="chips">
+      <li><b>Customer:</b> Bánh Cakery (<a href="https://banhcakery.com" target="_blank" rel="noopener">banhcakery.com</a>), a registered household business in Cà Mau, Vietnam</li>
+      <li><b>Industry:</b> Food and beverage retail</li>
+      <li><b>Partner:</b> NhiLe Holding</li>
+      <li><b>Built on:</b> Claude Max (Claude app and Claude Code)</li>
     </ul>
-    <p>The system has been in daily production use since 29 October 2026, when the first customer ordered through the website. Linh uses it for sales, customer care and marketing; the baker reads the daily orders from it.</p>
-    <div class="shots">
-      <figure><img src="/img/banh-cakery-web-dat-banh.webp" alt="Bánh Cakery's snack ordering page on a phone" width="646" height="1398" loading="lazy" /><figcaption>The ordering website (shop logo hidden).</figcaption></figure>
-      <figure><img src="/img/banh-cakery-telegram-bao-cao.webp" alt="Weekly Telegram report of website visitors at each ordering step" width="958" height="470" loading="lazy" /><figcaption>A weekly Telegram report shows where website customers drop off (customer details hidden).</figcaption></figure>
+    <div class="kpis">
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="num">6.0–9.9 h</span><span class="lbl">Owner time saved per week</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="num">140 → 63</span><span class="lbl">Customers the owner answers herself, per week</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span class="num">72</span><span class="lbl">Orders in the order book in the 5 weeks to 13 December, 37 of them in the last week</span></div>
     </div>
 
-    <h2>The results</h2>
-    <p>Measured over 13 working days (19 November to 2 December 2026) from daily time logs, the order book and message counts:</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Owner time saved</th><td>–</td><td>6.0–9.9 hours per week</td></tr>
-        <tr><th scope="row">Customers the owner answers herself</th><td>About 140 per week, all answered by the owner</td><td>About 63 per week</td></tr>
-        <tr><th scope="row">Pickup reminders</th><td>20 minutes a day by hand</td><td>Fully automatic</td></tr>
-        <tr><th scope="row">Sales reporting</th><td>None</td><td>Weekly report, read in under a minute</td></tr>
-        <tr><th scope="row">Orders in the order book</th><td>No order book</td><td>72 orders in the 5 weeks to 13 December, 37 of them in the last week</td></tr>
-      </tbody>
-    </table></div>
-    <figure class="wide"><img src="/img/banh-cakery-don-theo-tuan.webp" alt="Bar chart of orders per week by channel from 9 November to 13 December 2026" width="986" height="676" loading="lazy" /><figcaption>Orders per week by channel, 9 November to 13 December 2026: website snacks, website cake form and Messenger cake link. The shop paused cakes from 3 December.</figcaption></figure>
-    <blockquote><p>"I used to work blind, with no idea how much I sold or where I lost customers. Now I read the Monday report in under a minute and know everything."</p><cite>Trà Mỹ Linh, Owner, Bánh Cakery</cite></blockquote>
+    <section class="sec">
+      <div class="sec-label"><span>01</span>Challenge</div>
+      <div>
+        <h2>The challenge</h2>
+        <p>Bánh Cakery is a small bakery run by its owner, Trà Mỹ Linh. She handled every order herself by chat: taking orders, sending quotes, briefing the kitchen and reminding customers to collect their cakes, which alone took about 20 minutes a day. The shop had no sales data, so she could not see how much she sold or where customers dropped off.</p>
+        <div class="chores" role="img" aria-label="Before: the owner did every task by hand over chat"><span class="chores-lab">Every day, all by hand, by chat</span><ul><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Taking orders</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span>Sending quotes</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-chef"/></svg><span>Briefing the kitchen</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Pickup reminders · ~20 min/day</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg><span>No sales data</span></li></ul></div>
+      </div>
+    </section>
 
-    <h2>About NhiLe Holding</h2>
-    <p>NhiLe Holding is a Claude Partner Network partner in Vietnam. Through N-Education, its training brand, it helps small business owners learn to run their business with Claude.</p>
-    <p>Want to run your business with Claude? Contact us: <a href="mailto:contact@nlh.vn">contact@nlh.vn</a></p>
+    <section class="sec">
+      <div class="sec-label"><span>02</span>Solution</div>
+      <div>
+        <h2>The solution</h2>
+        <p>In October 2026 Linh joined NhiLe Holding's "Chiến Lược Làm Chủ cùng AI" programme. NhiLe gave her Claude training and an AI strategy for her business, a standard small-business workflow template with guidance on adapting it, and hands-on coaching from its IT team.</p>
+        <p>Working with Claude, Linh built her own operations system from the template:</p>
+        <ul class="tiles">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg><span>An ordering website for snacks and celebration cakes</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>An automatic order book</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Telegram alerts for new orders, plus a 6 a.m. kitchen briefing for the baker</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Automatic pickup reminders by email</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-cake"/></svg><span>A customer birthday list</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><span>A reply bot for the shop's fanpage messages</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>A sales report every Monday at 8 a.m.</span></li>
+        </ul>
+        <p>The system has been in daily production use since 29 October 2026, when the first customer ordered through the website. Linh uses it for sales, customer care and marketing; the baker reads the daily orders from it.</p>
+        <div class="shots">
+          <figure class="phone"><img src="/img/banh-cakery-web-dat-banh.webp" alt="Bánh Cakery's snack ordering page on a phone" width="646" height="1398" loading="lazy" /><figcaption>The ordering website (shop logo hidden).</figcaption></figure>
+          <figure><a class="zoom" href="/img/banh-cakery-telegram-bao-cao.webp" target="_blank" rel="noopener" aria-label="Open the Telegram report full size"><img src="/img/banh-cakery-telegram-bao-cao.webp" alt="Weekly Telegram report of website visitors at each ordering step" width="958" height="470" loading="lazy" /></a><figcaption>A weekly Telegram report shows where website customers drop off (customer details hidden). <span class="tap">Tap to enlarge.</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-label"><span>03</span>Results</div>
+      <div>
+        <h2>The results</h2>
+        <p>Measured over 13 working days (19 November to 2 December 2026) from daily time logs, the order book and message counts:</p>
+        <p class="kicker">Timeline</p>
+        <ol class="road"><li><span class="q">Oct 2026</span><b>Joined the programme</b><span>Claude training and a workflow template from NhiLe</span></li><li><span class="q">29 Oct</span><b>First web order</b><span>The system goes into daily use</span></li><li><span class="q">19 Nov – 2 Dec</span><b>13 working days measured</b><span>Time logs, order book, message counts</span></li><li><span class="q">9 Nov – 13 Dec</span><b>72 orders</b><span>37 of them in the last week</span></li></ol>
+        <div class="compare" role="img" aria-label="About 140 customers a week before, about 63 after">
+          <p class="compare-t">Customers the owner answers herself, per week</p>
+          <div class="bar-row"><span class="bar-lab">Before</span><span class="bar bar-before" style="--w:100%"><b>~140</b></span></div>
+          <div class="bar-row"><span class="bar-lab">After</span><span class="bar bar-after" style="--w:45%"><b>~63</b></span></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Owner time saved</th><td class="before">–</td><td class="after">6.0–9.9 hours per week</td></tr>
+            <tr><th scope="row">Customers the owner answers herself</th><td class="before">About 140 per week, all answered by the owner</td><td class="after">About 63 per week</td></tr>
+            <tr><th scope="row">Pickup reminders</th><td class="before">20 minutes a day by hand</td><td class="after">Fully automatic</td></tr>
+            <tr><th scope="row">Sales reporting</th><td class="before">None</td><td class="after">Weekly report, read in under a minute</td></tr>
+            <tr><th scope="row">Orders in the order book</th><td class="before">No order book</td><td class="after">72 orders in the 5 weeks to 13 December, 37 of them in the last week</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="wide"><div class="chart" role="img" aria-label="Orders per week by channel. 9–15 Nov: 5 website snacks, 4 website cake form, 0 messenger cake link; 16–22 Nov: 6 website snacks, 7 website cake form, 0 messenger cake link; 23–29 Nov: 7 website snacks, 3 website cake form, 0 messenger cake link; 30 Nov–6 Dec: 3 website snacks, 0 website cake form, 0 messenger cake link; 7–13 Dec: 15 website snacks, 6 website cake form, 16 messenger cake link."><p class="chart-t">Orders per week by channel</p><ul class="legend"><li><i class="s1"></i>Website snacks</li><li><i class="s2"></i>Website cake form</li><li><i class="s3"></i>Messenger cake link</li></ul><ol class="bars"><li><span class="tot">9</span><span class="stack" style="--t:9"><span class="seg s2" style="--v:4"></span><span class="seg s1" style="--v:5"></span></span><span class="wk">9–15 Nov</span></li><li><span class="tot">13</span><span class="stack" style="--t:13"><span class="seg s2" style="--v:7"></span><span class="seg s1" style="--v:6"></span></span><span class="wk">16–22 Nov</span></li><li><span class="tot">10</span><span class="stack" style="--t:10"><span class="seg s2" style="--v:3"></span><span class="seg s1" style="--v:7"></span></span><span class="wk">23–29 Nov</span></li><li><span class="tot">3</span><span class="stack" style="--t:3"><span class="seg s1" style="--v:3"></span></span><span class="wk">30 Nov–6 Dec</span></li><li><span class="tot">37</span><span class="stack" style="--t:37"><span class="seg s3" style="--v:16"></span><span class="seg s2" style="--v:6"></span><span class="seg s1" style="--v:15"></span></span><span class="wk">7–13 Dec</span></li></ol></div><figcaption>Orders per week by channel, 9 November to 13 December 2026: website snacks, website cake form and Messenger cake link. The shop paused cakes from 3 December.</figcaption></figure>
+      </div>
+    </section>
+
+    <blockquote class="quote"><p>I used to work blind, with no idea how much I sold or where I lost customers. Now I read the Monday report in under a minute and know everything.</p><cite>Trà Mỹ Linh, Owner, Bánh Cakery</cite></blockquote>
+
+    <section class="sec">
+      <div class="sec-label"><span>04</span>About</div>
+      <div>
+        <h2>About NhiLe Holding</h2>
+        <p>NhiLe Holding is a Claude Partner Network partner in Vietnam. Through N-Education, its training brand, it helps small business owners learn to run their business with Claude.</p>
+        <div class="cta"><a class="btn btn-gold" href="mailto:contact@nlh.vn">Run your business with Claude</a><span class="meta">contact@nlh.vn</span></div>
+      </div>
+    </section>
   </article>
+
   <div class="wrap"><hr /></div>
-  <article class="wrap" lang="vi">
+
+  <article class="wrap" lang="vi" id="vi">
+    <a class="lang-jump" href="#en">↑ Read in English</a>
     <p class="eyebrow">Câu chuyện khách hàng · Tháng 12/2026</p>
     <h1>Tiệm bánh nhỏ tiết kiệm tới 10 giờ mỗi tuần nhờ Claude</h1>
-    <p class="meta"><strong>Khách hàng:</strong> Bánh Cakery (<a href="https://banhcakery.com" target="_blank" rel="noopener">banhcakery.com</a>) · <strong>Ngành:</strong> bán lẻ thực phẩm, đồ uống (hộ kinh doanh đã đăng ký ở Cà Mau) · <strong>Đối tác:</strong> NhiLe Holding · <strong>Nền tảng:</strong> Claude Max (ứng dụng Claude và Claude Code)</p>
-
-    <h2>Bài toán</h2>
-    <p>Bánh Cakery là tiệm bánh nhỏ do chị Trà Mỹ Linh làm chủ. Chị tự làm mọi việc qua tin nhắn: nhận đơn, báo giá, báo bếp và nhắc khách lấy bánh, riêng việc nhắc đã mất khoảng 20 phút mỗi ngày. Tiệm không có số liệu bán hàng nên chị không biết mình bán được bao nhiêu, mất khách ở bước nào.</p>
-
-    <h2>Cách làm</h2>
-    <p>Tháng 10/2026, chị Linh học khoá "Chiến Lược Làm Chủ cùng AI" của NhiLe Holding. NhiLe đào tạo chị dùng Claude và xây chiến lược AI cho tiệm, đưa bộ quy trình mẫu chuẩn cho doanh nghiệp nhỏ kèm hướng dẫn tuỳ chỉnh, và cho team IT kèm cặp trong suốt khoá học.</p>
-    <p>Từ bộ mẫu, chị Linh tự dựng cùng Claude hệ thống cho tiệm:</p>
-    <ul>
-      <li>Trang web đặt bánh ăn vặt và bánh kem</li>
-      <li>Sổ đơn tự ghi</li>
-      <li>Tin Telegram báo đơn mới, và báo bếp lúc 6 giờ sáng cho thợ bánh</li>
-      <li>Email tự nhắc khách lấy bánh</li>
-      <li>Sổ sinh nhật khách</li>
-      <li>Bot trả lời tin nhắn fanpage</li>
-      <li>Báo cáo bán hàng 8 giờ sáng thứ Hai hằng tuần</li>
+    <ul class="chips">
+      <li><b>Khách hàng:</b> Bánh Cakery (<a href="https://banhcakery.com" target="_blank" rel="noopener">banhcakery.com</a>)</li>
+      <li><b>Ngành:</b> bán lẻ thực phẩm, đồ uống (hộ kinh doanh đã đăng ký ở Cà Mau)</li>
+      <li><b>Đối tác:</b> NhiLe Holding</li>
+      <li><b>Nền tảng:</b> Claude Max (ứng dụng Claude và Claude Code)</li>
     </ul>
-    <p>Hệ thống chạy thật hằng ngày từ 29/10/2026, khi khách đầu tiên đặt bánh trên web. Chị Linh dùng cho bán hàng, chăm sóc khách và marketing; thợ bánh đọc đơn mỗi sáng.</p>
+    <div class="kpis">
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="num">6,0–9,9 giờ</span><span class="lbl">Giờ chủ tiệm tiết kiệm mỗi tuần</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="num">140 → 63</span><span class="lbl">Số khách chủ tiệm tự trả lời mỗi tuần</span></div>
+      <div class="kpi"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span class="num">72</span><span class="lbl">Đơn trong sổ đơn trong 5 tuần đến 13/12, riêng tuần cuối 37 đơn</span></div>
+    </div>
 
-    <h2>Kết quả</h2>
-    <p>Đo trong 13 ngày làm việc (19/11 đến 02/12/2026) từ bảng ghi giờ hằng ngày, sổ đơn và số tin nhắn:</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Chỉ số</th><th scope="col">Trước</th><th scope="col">Sau</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Giờ chủ tiệm tiết kiệm</th><td>–</td><td>6,0–9,9 giờ/tuần</td></tr>
-        <tr><th scope="row">Số khách chủ tiệm tự trả lời</th><td>Khoảng 140 khách/tuần, chủ tiệm tự trả lời hết</td><td>Khoảng 63 khách/tuần</td></tr>
-        <tr><th scope="row">Nhắc khách lấy bánh</th><td>20 phút/ngày, làm tay</td><td>Tự động hoàn toàn</td></tr>
-        <tr><th scope="row">Báo cáo bán hàng</th><td>Không có</td><td>Báo cáo tuần, đọc chưa tới 1 phút</td></tr>
-        <tr><th scope="row">Đơn trong sổ đơn</th><td>Chưa có sổ đơn</td><td>72 đơn trong 5 tuần đến 13/12, riêng tuần cuối 37 đơn</td></tr>
-      </tbody>
-    </table></div>
-    <p class="meta">Ảnh hệ thống và biểu đồ số đơn theo tuần ở phần tiếng Anh phía trên.</p>
-    <blockquote><p>"Hồi trước tôi làm không, không biết bán được bao nhiêu, mất khách ở đâu. Giờ sáng thứ Hai đọc báo cáo chưa tới 1 phút là nắm hết."</p><cite>Trà Mỹ Linh, chủ tiệm Bánh Cakery</cite></blockquote>
+    <section class="sec">
+      <div class="sec-label"><span>01</span>Bài toán</div>
+      <div>
+        <h2>Bài toán</h2>
+        <p>Bánh Cakery là tiệm bánh nhỏ do chị Trà Mỹ Linh làm chủ. Chị tự làm mọi việc qua tin nhắn: nhận đơn, báo giá, báo bếp và nhắc khách lấy bánh, riêng việc nhắc đã mất khoảng 20 phút mỗi ngày. Tiệm không có số liệu bán hàng nên chị không biết mình bán được bao nhiêu, mất khách ở bước nào.</p>
+        <div class="chores" role="img" aria-label="Trước đây: chủ tiệm tự làm mọi việc qua tin nhắn"><span class="chores-lab">Mỗi ngày, tự làm hết qua tin nhắn</span><ul><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Nhận đơn</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span>Báo giá</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-chef"/></svg><span>Báo bếp</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Nhắc khách lấy bánh · ~20 phút/ngày</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-question"/></svg><span>Không có số liệu bán hàng</span></li></ul></div>
+      </div>
+    </section>
 
-    <h2>Về NhiLe Holding</h2>
-    <p>NhiLe Holding là đối tác của Claude Partner Network tại Việt Nam. Qua N-Education, thương hiệu đào tạo của mình, NhiLe giúp chủ doanh nghiệp nhỏ học cách vận hành việc kinh doanh cùng Claude.</p>
-    <p>Bạn muốn vận hành việc kinh doanh cùng Claude? Liên hệ NhiLe: <a href="mailto:contact@nlh.vn">contact@nlh.vn</a></p>
+    <section class="sec">
+      <div class="sec-label"><span>02</span>Cách làm</div>
+      <div>
+        <h2>Cách làm</h2>
+        <p>Tháng 10/2026, chị Linh học khoá "Chiến Lược Làm Chủ cùng AI" của NhiLe Holding. NhiLe đào tạo chị dùng Claude và xây chiến lược AI cho tiệm, đưa bộ quy trình mẫu chuẩn cho doanh nghiệp nhỏ kèm hướng dẫn tuỳ chỉnh, và cho team IT kèm cặp trong suốt khoá học.</p>
+        <p>Từ bộ mẫu, chị Linh tự dựng cùng Claude hệ thống cho tiệm:</p>
+        <ul class="tiles">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-web"/></svg><span>Trang web đặt bánh ăn vặt và bánh kem</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Sổ đơn tự ghi</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Tin Telegram báo đơn mới, và báo bếp lúc 6 giờ sáng cho thợ bánh</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Email tự nhắc khách lấy bánh</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-cake"/></svg><span>Sổ sinh nhật khách</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg><span>Bot trả lời tin nhắn fanpage</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Báo cáo bán hàng 8 giờ sáng thứ Hai hằng tuần</span></li>
+        </ul>
+        <p>Hệ thống chạy thật hằng ngày từ 29/10/2026, khi khách đầu tiên đặt bánh trên web. Chị Linh dùng cho bán hàng, chăm sóc khách và marketing; thợ bánh đọc đơn mỗi sáng.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-label"><span>03</span>Kết quả</div>
+      <div>
+        <h2>Kết quả</h2>
+        <p>Đo trong 13 ngày làm việc (19/11 đến 02/12/2026) từ bảng ghi giờ hằng ngày, sổ đơn và số tin nhắn:</p>
+        <p class="kicker">Mốc thời gian</p>
+        <ol class="road"><li><span class="q">10/2026</span><b>Học khoá của NhiLe</b><span>Đào tạo Claude và bộ quy trình mẫu</span></li><li><span class="q">29/10</span><b>Đơn web đầu tiên</b><span>Hệ thống chạy thật hằng ngày</span></li><li><span class="q">19/11 – 02/12</span><b>Đo 13 ngày làm việc</b><span>Bảng ghi giờ, sổ đơn, số tin nhắn</span></li><li><span class="q">9/11 – 13/12</span><b>72 đơn</b><span>Riêng tuần cuối 37 đơn</span></li></ol>
+        <div class="compare" role="img" aria-label="Trước khoảng 140 khách mỗi tuần, sau khoảng 63">
+          <p class="compare-t">Số khách chủ tiệm tự trả lời mỗi tuần</p>
+          <div class="bar-row"><span class="bar-lab">Trước</span><span class="bar bar-before" style="--w:100%"><b>~140</b></span></div>
+          <div class="bar-row"><span class="bar-lab">Sau</span><span class="bar bar-after" style="--w:45%"><b>~63</b></span></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Chỉ số</th><th scope="col">Trước</th><th scope="col">Sau</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Giờ chủ tiệm tiết kiệm</th><td class="before">–</td><td class="after">6,0–9,9 giờ/tuần</td></tr>
+            <tr><th scope="row">Số khách chủ tiệm tự trả lời</th><td class="before">Khoảng 140 khách/tuần, chủ tiệm tự trả lời hết</td><td class="after">Khoảng 63 khách/tuần</td></tr>
+            <tr><th scope="row">Nhắc khách lấy bánh</th><td class="before">20 phút/ngày, làm tay</td><td class="after">Tự động hoàn toàn</td></tr>
+            <tr><th scope="row">Báo cáo bán hàng</th><td class="before">Không có</td><td class="after">Báo cáo tuần, đọc chưa tới 1 phút</td></tr>
+            <tr><th scope="row">Đơn trong sổ đơn</th><td class="before">Chưa có sổ đơn</td><td class="after">72 đơn trong 5 tuần đến 13/12, riêng tuần cuối 37 đơn</td></tr>
+          </tbody>
+        </table></div>
+        <figure class="wide"><div class="chart" role="img" aria-label="Số đơn theo tuần, theo kênh. 9–15/11: 5 ăn vặt web, 4 bánh kem form web, 0 bánh kem link messenger; 16–22/11: 6 ăn vặt web, 7 bánh kem form web, 0 bánh kem link messenger; 23–29/11: 7 ăn vặt web, 3 bánh kem form web, 0 bánh kem link messenger; 30/11–6/12: 3 ăn vặt web, 0 bánh kem form web, 0 bánh kem link messenger; 7–13/12: 15 ăn vặt web, 6 bánh kem form web, 16 bánh kem link messenger."><p class="chart-t">Số đơn theo tuần, theo kênh</p><ul class="legend"><li><i class="s1"></i>Ăn vặt web</li><li><i class="s2"></i>Bánh kem form web</li><li><i class="s3"></i>Bánh kem link Messenger</li></ul><ol class="bars"><li><span class="tot">9</span><span class="stack" style="--t:9"><span class="seg s2" style="--v:4"></span><span class="seg s1" style="--v:5"></span></span><span class="wk">9–15/11</span></li><li><span class="tot">13</span><span class="stack" style="--t:13"><span class="seg s2" style="--v:7"></span><span class="seg s1" style="--v:6"></span></span><span class="wk">16–22/11</span></li><li><span class="tot">10</span><span class="stack" style="--t:10"><span class="seg s2" style="--v:3"></span><span class="seg s1" style="--v:7"></span></span><span class="wk">23–29/11</span></li><li><span class="tot">3</span><span class="stack" style="--t:3"><span class="seg s1" style="--v:3"></span></span><span class="wk">30/11–6/12</span></li><li><span class="tot">37</span><span class="stack" style="--t:37"><span class="seg s3" style="--v:16"></span><span class="seg s2" style="--v:6"></span><span class="seg s1" style="--v:15"></span></span><span class="wk">7–13/12</span></li></ol></div><figcaption>Số đơn mỗi tuần theo kênh, 9/11 đến 13/12/2026: ăn vặt web, bánh kem form web và bánh kem link Messenger. Tiệm nghỉ bánh kem từ 3/12.</figcaption></figure>
+        <p class="meta">Ảnh hệ thống ở phần tiếng Anh phía trên.</p>
+      </div>
+    </section>
+
+    <blockquote class="quote"><p>Hồi trước tôi làm không, không biết bán được bao nhiêu, mất khách ở đâu. Giờ sáng thứ Hai đọc báo cáo chưa tới 1 phút là nắm hết.</p><cite>Trà Mỹ Linh, chủ tiệm Bánh Cakery</cite></blockquote>
+
+    <section class="sec">
+      <div class="sec-label"><span>04</span>Về NhiLe</div>
+      <div>
+        <h2>Về NhiLe Holding</h2>
+        <p>NhiLe Holding là đối tác của Claude Partner Network tại Việt Nam. Qua N-Education, thương hiệu đào tạo của mình, NhiLe giúp chủ doanh nghiệp nhỏ học cách vận hành việc kinh doanh cùng Claude.</p>
+        <div class="cta"><a class="btn btn-gold" href="mailto:contact@nlh.vn">Vận hành kinh doanh cùng Claude</a><span class="meta">contact@nlh.vn</span></div>
+      </div>
+    </section>
   </article>
 </main>
 <footer class="footer">
