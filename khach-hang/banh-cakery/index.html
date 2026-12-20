@@ -503,8 +503,43 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
 .story .bar-before{background:var(--bg-sunken);border:1px solid var(--line-strong);color:var(--text-secondary)}
 .story .bar-after{background:var(--nlh-gold-text);color:var(--bg-base)}
 @media (prefers-reduced-motion:no-preference){.story .bar{animation:grow .9s ease-out both}@keyframes grow{from{width:0}}}
+/* reference style: pitch deck */
+.story{overflow-x:clip}
+.story .tiles{grid-template-columns:repeat(4,1fr)}
+.story article{position:relative}
+.story article::before{content:"";position:absolute;top:-40px;right:-120px;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 70% 40%, color-mix(in srgb,var(--nlh-gold) 38%,transparent), transparent 68%);
+  -webkit-mask:radial-gradient(circle,currentColor 1.2px,transparent 1.6px) 0 0/7px 7px;mask:radial-gradient(circle,currentColor 1.2px,transparent 1.6px) 0 0/7px 7px}
+.story .eyebrow{color:var(--nlh-gold-text);letter-spacing:.18em;text-transform:uppercase;font-size:var(--size-caption)}
+.story h1::after,.story h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--nlh-gold);margin-top:var(--s-3)}
+.story h2{margin-bottom:var(--s-4)}
+.story .kicker{font-size:var(--size-caption);letter-spacing:.16em;text-transform:uppercase;color:var(--nlh-gold-text);font-weight:var(--w-semibold);margin:var(--s-5) 0 var(--s-3)}
+.story .kpi .ic{box-sizing:content-box;width:26px;height:26px;padding:12px;border-radius:50%;background:var(--nlh-gold);stroke:var(--bg-raised);stroke-width:1.8}
+.story .tiles li{align-items:center;text-align:center;padding:var(--s-5) var(--s-4)}
+.story .tiles li .ic{box-sizing:content-box;width:28px;height:28px;padding:14px;border-radius:var(--r-md);background:var(--bg-sunken);border:1px solid var(--line-hairline)}
+.story .chores{border-style:solid;background:var(--bg-raised)}
+.story .chores ul{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3)}
+.story .chores li{flex-direction:column;text-align:center;background:none;border:0;padding:0;font-size:var(--size-caption);letter-spacing:.06em;text-transform:uppercase;font-weight:var(--w-semibold);line-height:1.4}
+.story .chores li .ic{box-sizing:content-box;width:26px;height:26px;padding:14px;border-radius:50%;border:1.5px solid var(--nlh-gold);margin-bottom:var(--s-1)}
+.story .road{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-2);margin:0 0 var(--s-5);padding:0;list-style:none}
+.story .road li{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-4);border-radius:var(--r-md);font-size:var(--size-small);line-height:var(--lh-small);color:var(--text-secondary)}
+.story .road li:nth-child(1){background:color-mix(in srgb,var(--nlh-gold) 10%,var(--bg-raised))}
+.story .road li:nth-child(2){background:color-mix(in srgb,var(--nlh-gold) 18%,var(--bg-raised))}
+.story .road li:nth-child(3){background:color-mix(in srgb,var(--nlh-gold) 27%,var(--bg-raised))}
+.story .road li:nth-child(4){background:color-mix(in srgb,var(--nlh-gold) 38%,var(--bg-raised))}
+.story .road .q{font-family:var(--font-display);font-size:var(--size-body);font-weight:var(--w-semibold);color:var(--text-primary);padding-bottom:var(--s-2);margin-bottom:var(--s-1);border-bottom:1px solid color-mix(in srgb,var(--text-primary) 25%,transparent)}
+.story .road b{color:var(--text-primary)}
+.story .quote{background:var(--text-primary);border:0;border-radius:var(--r-lg)}
+.story .quote p{color:var(--bg-base)}
+.story .quote cite{color:color-mix(in srgb,var(--bg-base) 75%,transparent)}
+.story .quote::before{color:var(--nlh-gold)}
 @media (max-width:760px){
   .story{padding:64px 0 56px}
+  .story .chores ul{grid-template-columns:repeat(2,1fr)}
+  .story .road{grid-template-columns:1fr 1fr}
+  .story .tiles{grid-template-columns:1fr 1fr}
+  .story article::before{right:-200px;width:320px;height:320px}
+
   .story .kpis{grid-template-columns:1fr}
   .story .sec{grid-template-columns:1fr;gap:var(--s-3)}
   .story .sec-label span{display:inline;margin:0 8px 0 0;font-size:var(--size-lead)}
@@ -601,6 +636,8 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <div>
         <h2>The results</h2>
         <p>Measured over 13 working days (19 November to 2 December 2026) from daily time logs, the order book and message counts:</p>
+        <p class="kicker">Timeline</p>
+        <ol class="road"><li><span class="q">Oct 2026</span><b>Joined the programme</b><span>Claude training and a workflow template from NhiLe</span></li><li><span class="q">29 Oct</span><b>First web order</b><span>The system goes into daily use</span></li><li><span class="q">19 Nov – 2 Dec</span><b>13 working days measured</b><span>Time logs, order book, message counts</span></li><li><span class="q">9 Nov – 13 Dec</span><b>72 orders</b><span>37 of them in the last week</span></li></ol>
         <div class="compare" role="img" aria-label="About 140 customers a week before, about 63 after">
           <p class="compare-t">Customers the owner answers herself, per week</p>
           <div class="bar-row"><span class="bar-lab">Before</span><span class="bar bar-before" style="--w:100%"><b>~140</b></span></div>
@@ -683,6 +720,8 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
       <div>
         <h2>Kết quả</h2>
         <p>Đo trong 13 ngày làm việc (19/11 đến 02/12/2026) từ bảng ghi giờ hằng ngày, sổ đơn và số tin nhắn:</p>
+        <p class="kicker">Mốc thời gian</p>
+        <ol class="road"><li><span class="q">10/2026</span><b>Học khoá của NhiLe</b><span>Đào tạo Claude và bộ quy trình mẫu</span></li><li><span class="q">29/10</span><b>Đơn web đầu tiên</b><span>Hệ thống chạy thật hằng ngày</span></li><li><span class="q">19/11 – 02/12</span><b>Đo 13 ngày làm việc</b><span>Bảng ghi giờ, sổ đơn, số tin nhắn</span></li><li><span class="q">9/11 – 13/12</span><b>72 đơn</b><span>Riêng tuần cuối 37 đơn</span></li></ol>
         <div class="compare" role="img" aria-label="Trước khoảng 140 khách mỗi tuần, sau khoảng 63">
           <p class="compare-t">Số khách chủ tiệm tự trả lời mỗi tuần</p>
           <div class="bar-row"><span class="bar-lab">Trước</span><span class="bar bar-before" style="--w:100%"><b>~140</b></span></div>
