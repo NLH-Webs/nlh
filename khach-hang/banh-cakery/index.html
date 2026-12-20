@@ -548,6 +548,26 @@ a.bname:hover{color:var(--edu);text-decoration:underline;text-underline-offset:3
   .story .quote{padding:var(--s-6) var(--s-4)}
   .story .quote p{font-size:var(--size-lead);line-height:var(--lh-lead)}
 }
+/* layout review fixes */
+.story .btn-gold{color:var(--action-on)}
+.story .quote{background:var(--brand-nlh-black);border:1px solid var(--line-strong);padding:var(--s-8) var(--s-7) var(--s-7);margin:var(--s-7) 0}
+.story .quote p{color:var(--brand-nlh-cream)}
+.story .quote cite{color:color-mix(in srgb,var(--brand-nlh-cream) 75%,transparent)}
+.story .quote::before{top:var(--s-4);font-size:64px}
+.story .tiles li{justify-content:flex-start}
+.story .tiles li:nth-child(7){grid-column:span 2}
+.story .chores ul{align-items:start}
+.story .chores li{text-transform:none;letter-spacing:0;font-weight:var(--w-regular);font-size:var(--size-small)}
+.story .kpis{margin-bottom:var(--s-7)}
+.story .wide{margin-bottom:0}
+.story article + .wrap hr{margin:var(--s-8) 0}
+@media (max-width:760px){
+  .story .quote{padding:var(--s-8) var(--s-5) var(--s-5)}
+  .story .tiles li:nth-child(7){grid-column:1/-1}
+  .story .table-wrap thead{display:none}
+  .story .table-wrap tr{display:grid;grid-template-columns:1fr 1fr}
+  .story .table-wrap tbody th{grid-column:1/-1;width:auto;border-bottom:0;padding-bottom:4px}
+}
 </style>
 </head>
 <body>
