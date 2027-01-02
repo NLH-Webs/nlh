@@ -70,8 +70,8 @@
 - **Tech:**
   - Tạo branch `feat/<mô-tả>` → mở PR vào `dev`.
   - Giới hạn mỗi PR: tối đa 24h, 5 commit, 20 file. Mô tả có `## Summary` và `## Test Plan`.
-  - CI phải xanh, có ít nhất 1 approve, người merge phải khác người tạo PR.
-  - Chỉ Tech Lead được mở PR vào `main`.
+  - Vào `dev`: tự kiểm đạt thì người viết tự gộp, không cần ai duyệt.
+  - PR vào `main`: tự kiểm đạt và quay lui được thì người viết tự gộp, không cần ai duyệt. Tiền, xoá dữ liệu, quyền, dữ liệu khách, việc không quay lui được: cần một người team tech khác người viết duyệt. Không chờ khung giờ cố định; riêng từ 03/01 tới 10/01/2027 không đụng bản chính lúc 8:00–14:00.
 - **Non-tech:**
   - Tạo branch `ui/<mô-tả>`, làm giao diện với data giả, commit, push, rồi tự deploy bản xem thử. **Không mở PR**, team IT sẽ đưa vào `dev`.
   - Chỉ cần nói: *"commit, push và deploy cho tôi"*.
