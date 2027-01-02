@@ -71,7 +71,7 @@
   - Tạo branch `feat/<mô-tả>` → mở PR vào `dev`.
   - Giới hạn mỗi PR: tối đa 24h, 5 commit, 20 file. Mô tả có `## Summary` và `## Test Plan`.
   - Vào `dev`: tự kiểm đạt thì người viết tự gộp, không cần ai duyệt.
-  - PR vào `main`: tự kiểm đạt và quay lui được thì người viết tự gộp, không cần ai duyệt. Tiền, xoá dữ liệu, quyền, dữ liệu khách, việc không quay lui được: cần một người team tech khác người viết duyệt. Không chờ khung giờ cố định; riêng từ 03/01 tới 10/01/2027 không đụng bản chính lúc 8:00–14:00.
+  - PR vào `main`: người viết tự soát, rồi một Claude khác với Claude đã viết soát lại. Soát đạt, thử đạt và quay lui được thì người viết tự gộp. Tiền, xoá dữ liệu, quyền, dữ liệu khách, việc không quay lui được: cần thêm người chịu trách nhiệm mảng đó ký. Gấp thật chỉ gồm: khách không trả tiền được, không đăng ký được, không vào học được, hệ thống đứng. Bị hối, trễ hẹn, tính năng mới hay sửa cho đẹp không tính, và gấp vẫn phải soát. Việc không quay lui được mà chưa có người ký: khoá chỗ hỏng bằng bước lùi được, báo người lo khách, gọi người ký. Lỗi người soát bắt được thì thêm vào chuẩn chung. Không chờ khung giờ cố định; riêng từ 03/01 tới 10/01/2027 không đụng bản chính lúc 8:00–14:00.
 - **Non-tech:**
   - Tạo branch `ui/<mô-tả>`, làm giao diện với data giả, commit, push, rồi tự deploy bản xem thử. **Không mở PR**, team IT sẽ đưa vào `dev`.
   - Chỉ cần nói: *"commit, push và deploy cho tôi"*.
